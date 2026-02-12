@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鉄鋼・金属・鉱業界 詳細構造図・相関図</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        
+        .overview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .overview h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+        
+        .layer {
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .layer-header {
+            padding: 20px;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .layer-number {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+        
+        .layer1 .layer-header { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .layer2 .layer-header { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .layer3 .layer-header { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .layer4 .layer-header { background: linear-gradient(135deg, #27ae60, #229954); }
+        .layer5 .layer-header { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .layer6 .layer-header { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .layer7 .layer-header { background: linear-gradient(135deg, #34495e, #2c3e50); }
+        
+        .layer-content {
+            background: white;
+            padding: 25px;
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .company-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .company-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .company-info {
+            color: #34495e;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+        
+        .company-strength {
+            background: #3498db;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.85em;
+        }
+        
+        .relation-diagram {
+            background: #ecf0f1;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .relation-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .flow-chart {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .flow-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin: 10px;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .flow-arrow {
+            font-size: 2em;
+            color: #3498db;
+            margin: 0 10px;
+        }
+        
+        .statistics {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .challenges {
+            background: #ffe5e5;
+            border-left: 5px solid #e74c3c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .opportunities {
+            background: #e8f5e9;
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .contract-section {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .contract-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .contract-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #2196f3;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .company-card {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+            .flow-chart {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 鉄鋼・金属・鉱業界 完全構造図</h1>
+        <p class="subtitle">日本の製造業を支える基幹産業の全体像と電子契約・AI契約レビュー適用可能性</p>
+        
+        <div class="overview">
+            <h2>📊 業界概要</h2>
+            <p><strong>市場規模：</strong>鉄鋼業 16兆円、非鉄金属業 9兆円（製造業GDPの8.4%）</p>
+            <p><strong>従業員数：</strong>鉄鋼業 22万人、非鉄金属業 14万人</p>
+            <p><strong>主要プレイヤー：</strong>高炉メーカー3社、電炉メーカー約60社、特殊鋼メーカー8社、非鉄金属大手8社</p>
+            <p><strong>業界特性：</strong>装置産業、資本集約型、グローバルサプライチェーン、脱炭素化への対応が喫緊の課題</p>
+        </div>
+
+        <!-- 第1層：高炉メーカー（最上流） -->
+        <div class="layer layer1">
+            <div class="layer-header">
+                <span>第1層：高炉メーカー（銑鋼一貫製鉄所保有）</span>
+                <span class="layer-number">業界トップ3社</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>役割：</strong>鉄鉱石・石炭から鋼材までの一貫生産。日本鉄鋼業界のリーダー的存在。粗鋼生産量の77%を占める。</p>
+                <p><strong>特徴：</strong>巨額の設備投資（5,000億～1兆円）、環境負荷が大きい、高付加価値製品に強み</p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">🔴 日本製鉄</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">粗鋼生産：約4,500万トン/年（国内シェア約50%）</div>
+                        <div class="company-info">売上高：約8兆円</div>
+                        <div class="company-info">従業員数：約10万人（連結）</div>
+                        <div class="company-info">主要製鉄所：君津、名古屋、和歌山、大分、瀬戸内など</div>
+                        <div class="company-strength">総合力世界No.1を目指す業界最大手。2012年新日本製鐵と住友金属工業が合併、2020年日鉄日新製鋼を吸収合併</div>
+                        <div class="company-info">資本関係：共英製鋼、大阪製鐵、トピー工業、合同製鐵、中山製鋼所、山陽特殊製鋼（子会社化）に出資</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟠 JFEスチール</div>
+                        <div class="company-info">本社：東京都千代田区（JFEホールディングス傘下）</div>
+                        <div class="company-info">粗鋼生産：約2,500万トン/年</div>
+                        <div class="company-info">売上高：約5.3兆円（JFEHD連結）</div>
+                        <div class="company-info">従業員数：約5万人（JFEHD連結）</div>
+                        <div class="company-info">主要製鉄所：東日本製鉄所（京浜・千葉）、西日本製鉄所（倉敷・福山）</div>
+                        <div class="company-strength">2003年川崎製鉄とNKKが統合。海外展開積極的（輸出比率46%）。高付加価値商品比率50%目標</div>
+                        <div class="company-info">資本関係：JFE条鋼（電炉、完全子会社）</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟡 神戸製鋼所</div>
+                        <div class="company-info">本社：兵庫県神戸市</div>
+                        <div class="company-info">粗鋼生産：約600万トン/年</div>
+                        <div class="company-info">売上高：約2.4兆円</div>
+                        <div class="company-info">従業員数：約4万人（連結）</div>
+                        <div class="company-info">主要製鉄所：加古川製鉄所</div>
+                        <div class="company-strength">事業多角化が特徴。鉄鋼39%、機械26%、溶接11%、アルミ12%、電力8%。2030年代に高炉1基を電炉転換予定</div>
+                    </div>
+                </div>
+
+                <div class="statistics">
+                    <h3>📈 高炉メーカーの歴史</h3>
+                    <p>2000年以前：6社体制（新日本製鐵、日本鋼管、川崎製鉄、住友金属工業、神戸製鋼所、日新製鋼）</p>
+                    <p>2003年：日本鋼管+川崎製鉄 → JFEスチール（5社体制）</p>
+                    <p>2012年：新日本製鐵+住友金属工業 → 新日鐵住金（4社体制）</p>
+                    <p>2020年：新日鐵住金が日新製鋼を吸収合併、日本製鉄に改称（3社体制）</p>
+                    <p><strong>集約の理由：</strong>国内需要縮小、国際競争激化、設備効率化の必要性</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2層：電炉メーカー -->
+        <div class="layer layer2">
+            <div class="layer-header">
+                <span>第2層：電炉メーカー（普通鋼）</span>
+                <span class="layer-number">約60社</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>役割：</strong>鉄スクラップを電気炉で溶解し再生産。建設用棒鋼・形鋼が主力。粗鋼生産の約27%</p>
+                <p><strong>特徴：</strong>設備投資は高炉の1/10（300～1,000億円）、CO2排出量が高炉の1/4、操業の柔軟性が高い</p>
+                <p><strong>脱炭素化：</strong>高炉メーカーが電炉転換を進める中、電炉メーカーは競争激化に直面</p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">🔵 東京製鐵（独立系最大手）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約3,500億円</div>
+                        <div class="company-info">生産能力：約400万トン/年</div>
+                        <div class="company-info">工場：宇都宮、田原、岡山、九州</div>
+                        <div class="company-strength">H形鋼国内トップシェア。電炉メーカーで唯一、熱延鋼板・表面処理鋼板など高炉領域に進出。無借金経営</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟢 共英製鋼（日本製鉄系）</div>
+                        <div class="company-info">本社：大阪市北区</div>
+                        <div class="company-info">売上高：約2,100億円</div>
+                        <div class="company-info">鉄筋棒鋼：国内シェア1位</div>
+                        <div class="company-info">事業所：大阪、山口、名古屋、和歌山</div>
+                        <div class="company-strength">マンション用鉄筋コンクリート棒鋼で国内首位。海外展開積極的（ベトナム、米国、カナダ）。海外出荷53.3%</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟡 大阪製鐵（日本製鉄系）</div>
+                        <div class="company-info">本社：大阪市中央区</div>
+                        <div class="company-info">売上高：約1,200億円</div>
+                        <div class="company-info">日本製鉄：持株比率約60%</div>
+                        <div class="company-info">工場：恩加島、堺、熊本、小山、インドネシア</div>
+                        <div class="company-strength">一般形鋼（山形鋼・溝形鋼）最大手。エレベーターガイドレール国内シェアNo.1</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔷 合同製鐵（日本製鉄系）</div>
+                        <div class="company-info">本社：大阪市北区</div>
+                        <div class="company-info">棒鋼・形鋼・線材が主力</div>
+                        <div class="company-info">普通線材：上位シェア</div>
+                        <div class="company-strength">日本製鉄グループの電炉中核企業</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟣 中山製鋼所（日本製鉄系）</div>
+                        <div class="company-info">本社：大阪府堺市</div>
+                        <div class="company-info">売上高：約1,500億円</div>
+                        <div class="company-info">普通線材：上位シェア</div>
+                        <div class="company-strength">元高炉メーカー。現在は電炉も活用し高炉から原料調達</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟠 JFE条鋼（JFEスチール系）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">JFEスチール完全子会社（2012年4社統合）</div>
+                        <div class="company-info">工場：鹿島、東部、水島、姫路</div>
+                        <div class="company-strength">JFE系電炉事業の中核。棒鋼・形鋼・線材製造</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">⚫ トピー工業（日本製鉄系）</div>
+                        <div class="company-info">本社：東京都品川区</div>
+                        <div class="company-info">売上高：約2,000億円</div>
+                        <div class="company-info">鉄鋼・自動車部品の兼業メーカー</div>
+                        <div class="company-strength">ホイール事業も展開する兼業電炉メーカー</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">⚪ 大和工業</div>
+                        <div class="company-info">本社：兵庫県姫路市</div>
+                        <div class="company-info">売上高：約1,800億円</div>
+                        <div class="company-info">事業子会社：ヤマトスチール</div>
+                        <div class="company-strength">世界7か国展開。東南アジア事業拡大中</div>
+                    </div>
+                </div>
+
+                <div class="statistics">
+                    <h3>🔄 電炉の環境優位性</h3>
+                    <p><strong>CO2排出量：</strong>高炉法 約2トンCO2/トン鉄 vs 電炉法 約0.5トンCO2/トン鉄（1/4）</p>
+                    <p><strong>建設コスト：</strong>高炉 5,000億～1兆円 vs 電炉 300～1,000億円（1/10～1/20）</p>
+                    <p><strong>操業柔軟性：</strong>高炉は一度点火すると15～20年停止不可 vs 電炉は市況に応じて停止可能</p>
+                    <p><strong>課題：</strong>鉄スクラップ価格高騰、高炉メーカーの電炉参入による競争激化</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3層：特殊鋼メーカー -->
+        <div class="layer layer3">
+            <div class="layer-header">
+                <span>第3層：特殊鋼メーカー</span>
+                <span class="layer-number">主要8社</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>役割：</strong>ニッケル・クロム・モリブデンなど合金元素を添加し、高強度・耐熱性・耐摩耗性を付与した高付加価値鋼材を製造</p>
+                <p><strong>用途：</strong>自動車部品（60%）、航空機、工作機械、金型、ベアリング、産業機械</p>
+                <p><strong>市場：</strong>自動車・航空機・造船業界の動向に影響を受けやすい</p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">🔴 大同特殊鋼</div>
+                        <div class="company-info">本社：愛知県名古屋市</div>
+                        <div class="company-info">売上高：約5,300億円</div>
+                        <div class="company-info">従業員数：約1.1万人（連結）</div>
+                        <div class="company-info">事業：特殊鋼鋼材、機能材料・磁性材料、自動車部品、エンジニアリング、流通</div>
+                        <div class="company-strength">世界最大級の特殊鋼専業メーカー。磁性材料事業でEV用特殊磁石に注力。2026年日本高周波鋼業を完全子会社化予定</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟠 プロテリアル（旧・日立金属）</div>
+                        <div class="company-info">本社：東京都港区</div>
+                        <div class="company-info">売上高：約9,400億円（2022年）</div>
+                        <div class="company-info">従業員数：約2.3万人</div>
+                        <div class="company-info">2023年3月社名変更</div>
+                        <div class="company-strength">高級特殊鋼大手。電気炉製鋼パイオニア。高級工具鋼・磁性材で世界トップクラス。SiC基板などEV向け機能部材に注力</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟡 山陽特殊製鋼（日本製鉄系）</div>
+                        <div class="company-info">本社：兵庫県姫路市</div>
+                        <div class="company-info">売上高：約4,200億円</div>
+                        <div class="company-info">従業員数：約6,700人（連結）</div>
+                        <div class="company-info">日本製鉄：連結子会社（2019年）</div>
+                        <div class="company-strength">軸受鋼で国内シェアNo.1。自動車向けが約60%。海外展開（スウェーデン、インド、メキシコ）</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟢 愛知製鋼（トヨタグループ）</div>
+                        <div class="company-info">本社：愛知県東海市</div>
+                        <div class="company-info">売上高：約2,600億円</div>
+                        <div class="company-info">従業員数：約3,900人（連結）</div>
+                        <div class="company-info">トヨタ自動車の持分法適用関連会社</div>
+                        <div class="company-strength">特殊鋼条鋼、ステンレス鋼、電磁品、アモルファスワイヤ。自動車分野中心に素材供給</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔵 三菱製鋼（三菱グループ）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約1,500億円</div>
+                        <div class="company-info">従業員数：約3,000人（連結）</div>
+                        <div class="company-strength">三菱グループの特殊鋼メーカー</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟣 日本冶金工業</div>
+                        <div class="company-info">本社：東京都中央区</div>
+                        <div class="company-info">売上高：約1,000億円</div>
+                        <div class="company-info">森コンツェルン系</div>
+                        <div class="company-strength">特殊鋼大手。ステンレス鋼・高合金鋼に強み</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔶 東北特殊鋼</div>
+                        <div class="company-info">本社：福島県</div>
+                        <div class="company-info">大同特殊鋼系列</div>
+                        <div class="company-strength">大同特殊鋼グループの一員</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">⚪ 不二越</div>
+                        <div class="company-info">本社：富山県富山市</div>
+                        <div class="company-info">売上高：約2,800億円</div>
+                        <div class="company-strength">工具鋼・ベアリング・工作機械の総合メーカー</div>
+                    </div>
+                </div>
+
+                <div class="statistics">
+                    <h3>🎯 特殊鋼の種類と用途</h3>
+                    <p><strong>構造用鋼：</strong>強度保持目的。土木・建築・車両に使用</p>
+                    <p><strong>工具鋼：</strong>切削工具、金型に使用</p>
+                    <p><strong>ステンレス鋼：</strong>耐食性。建材・医療機器・食品機械</p>
+                    <p><strong>軸受鋼：</strong>ベアリング用。自動車・産業機械</p>
+                    <p><strong>耐熱鋼：</strong>航空機エンジン、プラント</p>
+                    <p><strong>バネ鋼：</strong>自動車サスペンション、機械部品</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4層：非鉄金属メーカー -->
+        <div class="layer layer4">
+            <div class="layer-header">
+                <span>第4層：非鉄金属メーカー（銅・アルミ・亜鉛等）</span>
+                <span class="layer-number">大手8社</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>役割：</strong>鉄以外の金属（銅、アルミ、亜鉛、鉛、ニッケル、金、銀など）の鉱山開発・製錬・加工</p>
+                <p><strong>市場規模：</strong>非鉄金属製造業 約9兆円、従業員14万人</p>
+                <p><strong>特徴：</strong>鉱山権益投資、電池材料・電子材料などハイテク素材に展開</p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">🔴 住友電気工業</div>
+                        <div class="company-info">本社：大阪市中央区</div>
+                        <div class="company-info">売上高：約3.1兆円</div>
+                        <div class="company-info">従業員数：約28万人（連結）</div>
+                        <div class="company-info">事業：自動車、情報通信、エレクトロニクス、環境エネルギー、産業素材</div>
+                        <div class="company-strength">自動車用ワイヤーハーネス世界トップ。光ファイバー世界2位。電線・ケーブル国内首位</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟠 三菱マテリアル</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約1.5兆円</div>
+                        <div class="company-info">従業員数：約2.2万人（連結）</div>
+                        <div class="company-info">事業：金属（銅）50%、セメント、加工、電子材料、環境・エネルギー</div>
+                        <div class="company-strength">1990年三菱金属と三菱鉱業セメント合併。伸銅品国内シェアトップ。リサイクル事業に強み</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟡 住友金属鉱山</div>
+                        <div class="company-info">本社：東京都港区</div>
+                        <div class="company-info">売上高：約1.4兆円</div>
+                        <div class="company-info">従業員数：約9,500人（連結）</div>
+                        <div class="company-info">平均年収：990万円</div>
+                        <div class="company-strength">資源・製錬・材料の3事業連携ビジネスモデル。EV向け電池材料（ニッケル・コバルト）で世界的地位。菱刈鉱山（国内唯一の商業金鉱山）保有</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟢 JX金属（ENEOSホールディングス傘下）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約1.2兆円（金属事業）</div>
+                        <div class="company-info">従業員数：約1万人（連結）</div>
+                        <div class="company-strength">世界屈指の銅事業シェア。鉱山から電子材料まで一貫生産。リサイクル事業展開</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔵 古河電気工業</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約9,100億円</div>
+                        <div class="company-info">従業員数：約5万人（連結）</div>
+                        <div class="company-info">古河グループ中核企業</div>
+                        <div class="company-strength">電線・光ファイバー、自動車用ワイヤーハーネス世界3位、光ファイバー世界2位。機械事業（ドリル・クレーン）も展開</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟣 UACJ（アルミ専業）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約9,000億円</div>
+                        <div class="company-info">従業員数：約1.4万人（連結）</div>
+                        <div class="company-info">2013年古河スカイと住友軽金属工業が合併</div>
+                        <div class="company-strength">アルミ圧延品国内最大手。EV用アルミニウム材開発強化。自動車軽量化ニーズに対応</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟤 DOWAホールディングス</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約5,600億円</div>
+                        <div class="company-info">事業：製錬、環境・リサイクル、電子材料、金属加工、熱処理</div>
+                        <div class="company-strength">非鉄大手8社の一角。リサイクル事業に注力</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">⚫ 三井金属鉱業</div>
+                        <div class="company-info">本社：東京都品川区</div>
+                        <div class="company-info">売上高：約4,800億円</div>
+                        <div class="company-info">従業員数：約1.5万人（連結）</div>
+                        <div class="company-strength">亜鉛製錬国内最大手。自動車機器事業も展開</div>
+                    </div>
+                </div>
+
+                <div class="statistics">
+                    <h3>🌍 非鉄金属の用途</h3>
+                    <p><strong>銅：</strong>電線・電子部品・建設材料（導電性に優れる）</p>
+                    <p><strong>アルミニウム：</strong>自動車・航空機・飲料缶（軽量・加工性）</p>
+                    <p><strong>ニッケル：</strong>ステンレス鋼・EV電池正極材</p>
+                    <p><strong>亜鉛：</strong>めっき鋼板（防錆）・乾電池</p>
+                    <p><strong>金・銀：</strong>電子部品・半導体</p>
+                    <p><strong>コバルト：</strong>EV電池材料・超硬工具</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5層：鉄鋼専門商社 -->
+        <div class="layer layer5">
+            <div class="layer-header">
+                <span>第5層：鉄鋼専門商社・流通</span>
+                <span class="layer-number">大手5社</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>役割：</strong>鉄鋼メーカーから製品を仕入れ、国内外の需要家（自動車・建設・機械メーカー等）へ販売。在庫管理、加工、物流、金融機能も提供</p>
+                <p><strong>分類：</strong>総合商社系、メーカー系、独立系</p>
+                <p><strong>機能：</strong>トレーディング、加工センター運営、サプライチェーンマネジメント、金融サポート、ITソリューション</p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">🔴 伊藤忠丸紅鉄鋼（MISI）</div>
+                        <div class="company-info">分類：総合商社系</div>
+                        <div class="company-info">本社：東京都中央区</div>
+                        <div class="company-info">売上高：約3.7兆円（2023年）</div>
+                        <div class="company-info">従業員数：約1万人（連結）</div>
+                        <div class="company-info">平均年収：1,177万円</div>
+                        <div class="company-info">設立：2001年（伊藤忠商事50%、丸紅50%出資）</div>
+                        <div class="company-strength">海外売上70%。グローバルネットワーク活用。社員30%が海外駐在。若手全員海外研修</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟠 阪和興業</div>
+                        <div class="company-info">分類：独立系</div>
+                        <div class="company-info">本社：大阪市中央区</div>
+                        <div class="company-info">売上高：約3.5兆円</div>
+                        <div class="company-info">従業員数：約2,500人（連結）</div>
+                        <div class="company-info">事業：鉄鋼50%、非鉄・金属原料、食品、石油・化成品、木材、機械</div>
+                        <div class="company-strength">独立系で仕入れ先の自由度が高い。一人で一気通貫ビジネス。創業から70年で多彩なポートフォリオ構築</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟡 メタルワン</div>
+                        <div class="company-info">分類：総合商社系</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約2.4兆円</div>
+                        <div class="company-info">従業員数：約1万人（連結）</div>
+                        <div class="company-info">設立：2003年（三菱商事60%、双日40%出資）</div>
+                        <div class="company-strength">連結売上・取扱数量で業界トップクラス。総合職4人に1人が海外駐在。米国・メキシコ・タイ・インド重点展開</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟢 日鉄物産</div>
+                        <div class="company-info">分類：メーカー系（日本製鉄系）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約2兆円</div>
+                        <div class="company-info">従業員数：約7,000人（連結）</div>
+                        <div class="company-info">日本製鉄持株比率：約36%（2位は三井物産11%）</div>
+                        <div class="company-info">事業：鉄鋼、産機・インフラ、食糧、繊維</div>
+                        <div class="company-strength">複合専業商社。日本製鉄製品+原燃料調達。繊維・食糧事業も展開</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔵 JFE商事</div>
+                        <div class="company-info">分類：メーカー系（JFEホールディングス傘下）</div>
+                        <div class="company-info">本社：東京都千代田区</div>
+                        <div class="company-info">売上高：約1.8兆円</div>
+                        <div class="company-info">従業員数：約8,600人（連結）</div>
+                        <div class="company-info">平均年収：800～1,100万円</div>
+                        <div class="company-info">設立：1954年（非上場）</div>
+                        <div class="company-strength">JFEグループ連携で安定製品供給。材料調達から加工まで一貫対応。鉄鋼製品全体カバー</div>
+                    </div>
+                </div>
+
+                <div class="statistics">
+                    <h3>📊 鉄鋼商社の機能</h3>
+                    <p><strong>トレーディング：</strong>売り手と買い手の仲介、BtoBビジネス</p>
+                    <p><strong>在庫管理：</strong>需給調整、リスク管理</p>
+                    <p><strong>加工センター：</strong>顧客ニーズに応じた切断・表面処理</p>
+                    <p><strong>物流：</strong>サプライチェーン最適化、JIT納入</p>
+                    <p><strong>金融機能：</strong>資金調達支援、決済代行</p>
+                    <p><strong>ITソリューション：</strong>デジタル時代の新価値提供</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6層：需要家（エンドユーザー） -->
+        <div class="layer layer6">
+            <div class="layer-header">
+                <span>第6層：需要家（エンドユーザー）</span>
+                <span class="layer-number">製造業全般</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>主要需要分野：</strong></p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">🚗 自動車業界</div>
+                        <div class="company-info">内需鉄鋼需要の約30%</div>
+                        <div class="company-strength">高張力鋼板、ハイテン材、特殊鋼部品、アルミボディ、EV用電池材料（ニッケル・コバルト）</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🏗️ 建設・土木業界</div>
+                        <div class="company-info">内需鉄鋼需要の約40%</div>
+                        <div class="company-strength">H形鋼、鉄筋棒鋼、形鋼、鋼板、建築用鋼材</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🏭 産業機械</div>
+                        <div class="company-info">内需鉄鋼需要の約15%</div>
+                        <div class="company-strength">工作機械、建設機械、プラント設備</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🚢 造船業界</div>
+                        <div class="company-strength">厚板、形鋼、特殊鋼</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔌 電気・電子</div>
+                        <div class="company-strength">電磁鋼板、銅線、電子材料、半導体材料</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">📦 容器・包装</div>
+                        <div class="company-strength">ブリキ、アルミ缶、めっき鋼板</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第7層：資源・原材料供給 -->
+        <div class="layer layer7">
+            <div class="layer-header">
+                <span>第7層：資源・原材料供給（最上流）</span>
+                <span class="layer-number">グローバル</span>
+            </div>
+            <div class="layer-content">
+                <p><strong>役割：</strong>鉄鋼・非鉄金属の原料となる鉱石・石炭などの採掘・供給</p>
+                
+                <div class="company-grid">
+                    <div class="company-card">
+                        <div class="company-name">⛏️ 鉄鉱石供給</div>
+                        <div class="company-info">主要生産国：オーストラリア、ブラジル、インド</div>
+                        <div class="company-info">大手：Vale（ブラジル）、Rio Tinto、BHP（豪州）</div>
+                        <div class="company-strength">高炉メーカーの原料コストの約70%</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">⚫ 原料炭（コークス用）</div>
+                        <div class="company-info">主要生産国：オーストラリア、カナダ、ロシア</div>
+                        <div class="company-strength">高炉で鉄鉱石を還元するための燃料・還元剤</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">♻️ 鉄スクラップ</div>
+                        <div class="company-info">供給源：建築解体、自動車廃材、工場発生屑</div>
+                        <div class="company-strength">電炉メーカーの主原料。リサイクル率高い</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🟫 銅鉱石</div>
+                        <div class="company-info">主要生産国：チリ、ペルー、中国</div>
+                        <div class="company-strength">非鉄金属メーカーが海外鉱山に権益投資</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">⚪ アルミナ・ボーキサイト</div>
+                        <div class="company-info">主要生産国：オーストラリア、ギニア、ブラジル</div>
+                        <div class="company-strength">アルミニウムの原料</div>
+                    </div>
+                    
+                    <div class="company-card">
+                        <div class="company-name">🔷 レアメタル</div>
+                        <div class="company-info">ニッケル、コバルト、リチウム、モリブデン、タングステン等</div>
+                        <div class="company-strength">EV電池、特殊鋼、電子材料に不可欠</div>
+                    </div>
+                </div>
+
+                <div class="statistics">
+                    <h3>🌏 日本の資源依存度</h3>
+                    <p><strong>鉄鉱石：</strong>ほぼ100%輸入（オーストラリア60%、ブラジル20%）</p>
+                    <p><strong>原料炭：</strong>ほぼ100%輸入（オーストラリア70%）</p>
+                    <p><strong>銅：</strong>100%輸入（チリ、ペルー、インドネシア）</p>
+                    <p><strong>課題：</strong>資源価格変動リスク、供給途絶リスク、地政学リスク</p>
+                    <p><strong>対策：</strong>総合商社・非鉄メーカーによる上流権益投資、リサイクル技術開発</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業務プロセスと契約フロー -->
+        <div class="relation-diagram">
+            <h2 class="relation-title">🔄 業務プロセスと契約フロー</h2>
+            
+            <div class="flow-chart">
+                <div class="flow-item">資源調達<br>（鉱山権益契約）</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">製錬・製鋼<br>（設備投資契約）</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">流通<br>（売買基本契約）</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">加工<br>（加工委託契約）</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-item">納品<br>（個別発注契約）</div>
+            </div>
+        </div>
+
+        <!-- 発生する契約書類型 -->
+        <div class="contract-section">
+            <h2 class="relation-title">📄 業界で発生する契約書類型（網羅的リスト）</h2>
+            
+            <h3 style="margin-top: 20px; color: #2c3e50;">【第1層：高炉・電炉・特殊鋼メーカー】</h3>
+            <div class="contract-types">
+                <div class="contract-item"><strong>鉄鉱石・原料炭購入基本契約</strong><br>海外鉱山会社との長期調達契約</div>
+                <div class="contract-item"><strong>鉱山権益投資契約</strong><br>資源確保のための出資・JV契約</div>
+                <div class="contract-item"><strong>鉄スクラップ購入契約</strong><br>解体業者・回収業者との契約</div>
+                <div class="contract-item"><strong>製鉄設備建設工事請負契約</strong><br>高炉・電炉建設（数千億円規模）</div>
+                <div class="contract-item"><strong>設備保守・メンテナンス契約</strong><br>定期点検・修繕</div>
+                <div class="contract-item"><strong>鋼材売買基本契約</strong><br>商社・需要家との継続的取引</div>
+                <div class="contract-item"><strong>個別売買契約（注文書・注文請書）</strong><br>ロット毎の取引</div>
+                <div class="contract-item"><strong>加工委託契約</strong><br>切断・めっき・熱処理等の外注</div>
+                <div class="contract-item"><strong>物流・運送契約</strong><br>製品輸送（海運・陸運）</div>
+                <div class="contract-item"><strong>技術ライセンス契約</strong><br>製鉄技術の供与・受領</div>
+                <div class="contract-item"><strong>共同開発契約（NDA含む）</strong><br>自動車メーカーとの新素材開発</div>
+                <div class="contract-item"><strong>海外JV設立契約</strong><br>インド・東南アジア等での合弁</div>
+                <div class="contract-item"><strong>環境対策設備導入契約</strong><br>脱炭素・CO2削減設備</div>
+                <div class="contract-item"><strong>労働者派遣契約</strong><br>製鉄所での派遣労働者受入</div>
+                <div class="contract-item"><strong>電力供給契約</strong><br>電炉の大量電力調達</div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: #2c3e50;">【第2層：非鉄金属メーカー】</h3>
+            <div class="contract-types">
+                <div class="contract-item"><strong>銅鉱石・ニッケル鉱石購入契約</strong><br>海外鉱山からの調達</div>
+                <div class="contract-item"><strong>製錬委託契約</strong><br>他社への製錬依頼</div>
+                <div class="contract-item"><strong>電子材料供給契約</strong><br>半導体メーカーへの銅箔等供給</div>
+                <div class="contract-item"><strong>EV電池材料供給契約</strong><br>正極材（ニッケル・コバルト）長期供給</div>
+                <div class="contract-item"><strong>リサイクル材買取契約</strong><br>廃基板・廃電池からの金属回収</div>
+                <div class="contract-item"><strong>伸銅品売買契約</strong><br>電線・配管用銅製品</div>
+                <div class="contract-item"><strong>アルミ圧延品供給契約</strong><br>自動車メーカーへのアルミ板供給</div>
+                <div class="contract-item"><strong>光ファイバー供給契約</strong><br>通信事業者への供給</div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: #2c3e50;">【第3層：鉄鋼商社】</h3>
+            <div class="contract-types">
+                <div class="contract-item"><strong>特約店契約</strong><br>メーカーの指定販売店契約</div>
+                <div class="contract-item"><strong>販売代理店契約</strong><br>地域限定販売権</div>
+                <div class="contract-item"><strong>鋼材仕入基本契約</strong><br>メーカーからの継続仕入</div>
+                <div class="contract-item"><strong>鋼材販売基本契約</strong><br>建設会社・製造業への販売</div>
+                <div class="contract-item"><strong>加工センター運営契約</strong><br>切断・表面処理設備の運営</div>
+                <div class="contract-item"><strong>在庫保管契約</strong><br>倉庫・ヤードの賃貸借</div>
+                <div class="contract-item"><strong>物流業務委託契約</strong><br>3PL事業者への委託</div>
+                <div class="contract-item"><strong>与信管理サービス契約</strong><br>取引先の信用調査</div>
+                <div class="contract-item"><strong>ファイナンスリース契約</strong><br>加工設備のリース</div>
+                <div class="contract-item"><strong>輸出入代行契約</strong><br>貿易実務の代行</div>
+                <div class="contract-item"><strong>ITシステム利用契約</strong><br>在庫管理・受発注システム</div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: #2c3e50;">【第4層：需要家との契約】</h3>
+            <div class="contract-types">
+                <div class="contract-item"><strong>長期供給契約（LTA）</strong><br>自動車メーカーとの複数年契約</div>
+                <div class="contract-item"><strong>フレーム契約</strong><br>年間数量・価格の枠組み合意</div>
+                <div class="contract-item"><strong>スポット売買契約</strong><br>単発の鋼材取引</div>
+                <div class="contract-item"><strong>JIT納入契約</strong><br>自動車工場へのジャストインタイム納品</div>
+                <div class="contract-item"><strong>品質保証契約</strong><br>材料規格・検査基準の合意</div>
+                <div class="contract-item"><strong>クレーム処理に関する覚書</strong><br>不良品対応プロセス</div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: #2c3e50;">【第5層：グループ内・関連会社契約】</h3>
+            <div class="contract-types">
+                <div class="contract-item"><strong>グループ内取引基本契約</strong><br>親子会社間の取引ルール</div>
+                <div class="contract-item"><strong>経営管理契約</strong><br>子会社の経営指導</div>
+                <div class="contract-item"><strong>商標使用許諾契約</strong><br>グループブランド使用</div>
+                <div class="contract-item"><strong>出向・転籍契約</strong><br>グループ内人事異動</div>
+                <div class="contract-item"><strong>シェアードサービス契約</strong><br>経理・IT等の共通業務集約</div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: #2c3e50;">【第6層：その他共通契約】</h3>
+            <div class="contract-types">
+                <div class="contract-item"><strong>秘密保持契約（NDA）</strong><br>技術情報・営業秘密の保護</div>
+                <div class="contract-item"><strong>業務委託契約</strong><br>各種アウトソーシング</div>
+                <div class="contract-item"><strong>コンサルティング契約</strong><br>経営・技術コンサル</div>
+                <div class="contract-item"><strong>システム開発契約</strong><br>基幹システム・生産管理システム</div>
+                <div class="contract-item"><strong>保険契約</strong><br>火災・PL・貨物保険等</div>
+                <div class="contract-item"><strong>金銭消費貸借契約</strong><br>設備投資資金の借入</div>
+                <div class="contract-item"><strong>M&A関連契約</strong><br>株式譲渡・事業譲渡契約</div>
+                <div class="contract-item"><strong>労働契約・就業規則</strong><br>従業員との雇用契約</div>
+            </div>
+        </div>
+
+        <!-- 電子契約・AI契約レビューの適用可能性 -->
+        <div class="opportunities">
+            <h2 class="relation-title">💡 電子契約で解決できる課題（仮説）</h2>
+            
+            <h3>🎯 高炉・電炉メーカー</h3>
+            <ul>
+                <li><strong>紙ベースの契約管理による非効率：</strong>数百～数千件の個別売買契約を紙で管理→電子契約で一元管理・検索性向上</li>
+                <li><strong>海外取引の契約締結遅延：</strong>鉱山会社との契約に郵送で数週間→電子署名で即日締結</li>
+                <li><strong>製鉄所間の契約書のやり取り：</strong>全国の製鉄所間で契約書を郵送→クラウド上で完結</li>
+                <li><strong>契約更新時期の管理漏れ：</strong>手動管理でリスク→自動通知機能で更新漏れ防止</li>
+                <li><strong>監査対応の負荷：</strong>紙の契約書を倉庫から探す→電子データで即座に提出</li>
+            </ul>
+
+            <h3>🎯 非鉄金属メーカー</h3>
+            <ul>
+                <li><strong>グローバル拠点間の契約管理：</strong>海外子会社との契約を本社で一元管理できない→クラウド型電子契約で可視化</li>
+                <li><strong>鉱山権益契約の長期保管：</strong>数十年保管が必要な契約を紙で管理→電子化で劣化リスク排除</li>
+                <li><strong>M&A時のデューデリジェンス：</strong>紙の契約書を膨大に確認→電子データで効率的に分析</li>
+            </ul>
+
+            <h3>🎯 鉄鋼商社</h3>
+            <ul>
+                <li><strong>大量の個別注文書処理：</strong>日々数百件の注文書を紙・FAXで処理→電子契約でペーパーレス化</li>
+                <li><strong>取引先毎の契約書フォーマット乱立：</strong>管理が煩雑→テンプレート機能で標準化</li>
+                <li><strong>契約書の郵送コスト：</strong>年間数千万円の郵送費→電子化でゼロに</li>
+                <li><strong>承認フローの遅延：</strong>紙の稟議で数日～数週間→ワークフロー機能で即日承認</li>
+            </ul>
+        </div>
+
+        <div class="opportunities">
+            <h2 class="relation-title">🤖 契約書AIレビューツールで解決できる課題（仮説）</h2>
+            
+            <h3>🎯 高炉・電炉メーカー</h3>
+            <ul>
+                <li><strong>複雑な長期供給契約のリスク見落とし：</strong>数百ページの契約を人力レビュー→AIで不利条項を自動検出</li>
+                <li><strong>海外契約の言語障壁：</strong>英文契約の確認に時間→多言語対応AIで迅速レビュー</li>
+                <li><strong>契約条項の標準化不足：</strong>部門毎に異なる契約ひな形→AIで標準条項との差分検出</li>
+                <li><strong>法改正への対応遅れ：</strong>下請法・独禁法改正に未対応の契約残存→AIで自動チェック</li>
+                <li><strong>専門人材不足：</strong>法務部門の人員不足→AIアシストで効率化</li>
+            </ul>
+
+            <h3>🎯 非鉄金属メーカー</h3>
+            <ul>
+                <li><strong>鉱山権益契約の複雑性：</strong>採掘権・ロイヤリティ条項等の確認漏れ→AIで重要条項抽出</li>
+                <li><strong>環境規制条項の確認：</strong>環境法令遵守条項の妥当性→AIで法令データベースと照合</li>
+                <li><strong>JV契約の利益配分条項：</strong>複雑な配分計算式の妥当性→AIでシミュレーション</li>
+            </ul>
+
+            <h3>🎯 鉄鋼商社</h3>
+            <ul>
+                <li><strong>取引先毎の特殊条項：</strong>数千社との契約で個別条項を管理→AIで条項データベース化</li>
+                <li><strong>瑕疵担保・PL条項の確認漏れ：</strong>製品不良時の責任範囲が曖昧→AIでリスク条項を可視化</li>
+                <li><strong>新規取引の与信判断：</strong>契約条項から取引リスクを評価→AIで過去類似契約と比較分析</li>
+            </ul>
+        </div>
+
+        <div class="opportunities">
+            <h2 class="relation-title">📁 契約書管理サービスで解決できる課題（仮説）</h2>
+            
+            <h3>🎯 高炉・電炉メーカー</h3>
+            <ul>
+                <li><strong>複数拠点での契約書保管の分散：</strong>各製鉄所で独自保管→クラウド一元管理で全社可視化</li>
+                <li><strong>契約期限管理の属人化：</strong>担当者個人が管理→システムで自動アラート</li>
+                <li><strong>関連契約の紐付け不足：</strong>基本契約と個別契約がバラバラ→親子関係で管理</li>
+                <li><strong>監査法人への提出負荷：</strong>年次監査で大量の契約書コピー→権限付与で直接閲覧可能に</li>
+                <li><strong>退職者の契約ノウハウ喪失：</strong>ベテラン退職で契約内容が不明に→システムに履歴・コメント蓄積</li>
+            </ul>
+
+            <h3>🎯 非鉄金属メーカー</h3>
+            <ul>
+                <li><strong>海外子会社の契約可視化不足：</strong>本社が把握できない→グローバル統合管理</li>
+                <li><strong>契約更新交渉の準備不足：</strong>過去の交渉経緯が不明→履歴管理で交渉力強化</li>
+                <li><strong>コンプライアンスリスク：</strong>反社チェック漏れ→取引先マスタと連携</li>
+            </ul>
+
+            <h3>🎯 鉄鋼商社</h3>
+            <ul>
+                <li><strong>営業担当者の異動・退職リスク：</strong>契約情報が属人化→システムで引継ぎ円滑化</li>
+                <li><strong>取引先毎の契約条件の把握困難：</strong>価格・納期条件がバラバラ→一覧表示で比較可能</li>
+                <li><strong>契約書の検索性の低さ：</strong>必要な契約を探すのに数時間→全文検索で数秒</li>
+            </ul>
+        </div>
+
+        <!-- 業界の課題 -->
+        <div class="challenges">
+            <h2 class="relation-title">⚠️ 鉄鋼・金属・鉱業界が直面する課題</h2>
+            
+            <h3>🌍 脱炭素化への対応</h3>
+            <p>高炉法は鉄1トンあたり約2トンのCO2を排出。2050年カーボンニュートラル達成には電炉転換、水素還元製鉄、CCUS（CO2回収・利用・貯留）技術開発が必須</p>
+            <ul>
+                <li>日本製鉄：2030年までに八幡・広畑で高炉→電炉転換。USスチール買収で電炉技術獲得</li>
+                <li>JFEスチール：2027年倉敷地区電炉転換</li>
+                <li>神戸製鋼所：2030年代に加古川製鉄所の高炉1基を電炉転換</li>
+            </ul>
+
+            <h3>📉 国内需要の縮小</h3>
+            <p>人口減少、インフラ老朽化、自動車生産減少により、国内粗鋼需要は減少傾向（2024年：8,295万トン、3年連続減）</p>
+
+            <h3>🌏 国際競争の激化</h3>
+            <p>中国の粗鋼生産量は日本の約10倍。韓国のポスコ、中国の宝武鋼鉄など海外勢との競争激化</p>
+
+            <h3>💰 資源価格の変動</h3>
+            <p>鉄鉱石・原料炭価格の高騰。コストの70%が原材料→収益性の悪化</p>
+
+            <h3>🏭 鉄スクラップ争奪戦</h3>
+            <p>電炉化が進むと鉄スクラップ需要が急増→価格高騰、品質確保の課題</p>
+
+            <h3>👨‍🔧 技能伝承・人材不足</h3>
+            <p>ベテラン技術者の退職、若手人材確保難。DX推進による効率化が急務</p>
+        </div>
+
+        <!-- 業界の展望 -->
+        <div class="opportunities">
+            <h2 class="relation-title">🚀 業界の今後の展望</h2>
+            
+            <h3>🔋 EV化による需要構造変化</h3>
+            <p>自動車の電動化で鋼材需要減も、EV電池材料（ニッケル・コバルト・リチウム）、軽量化のためのアルミ・高張力鋼板、電磁鋼板需要は増加</p>
+
+            <h3>♻️ サーキュラーエコノミー</h3>
+            <p>鉄スクラップ・非鉄金属リサイクルの高度化。都市鉱山からのレアメタル回収技術</p>
+
+            <h3>🌐 グローバル展開加速</h3>
+            <p>インド・東南アジアでのインフラ需要取り込み。現地生産・JV設立</p>
+
+            <h3>🤝 業界再編</h3>
+            <p>電炉メーカーの統合・資本提携。日本製鉄によるグループ電炉会社の再編可能性（共英製鋼・大阪製鐵・トピー工業の統合検討）</p>
+
+            <h3>💻 DX・スマートファクトリー</h3>
+            <p>AI・IoTによる生産最適化、予知保全。契約管理・受発注のデジタル化</p>
+
+            <h3>🔬 新素材開発</h3>
+            <p>超高張力鋼板、チタン合金、形状記憶合金、磁性材料。航空宇宙・医療分野への展開</p>
+        </div>
+
+        <!-- まとめ -->
+        <div class="statistics" style="margin-top: 40px;">
+            <h2 style="color: #2c3e50; margin-bottom: 15px;">📌 まとめ</h2>
+            <p><strong>鉄鋼・金属・鉱業界は日本の製造業を支える基幹産業</strong>であり、7層にわたる複雑なサプライチェーンで構成されています。</p>
+            <p>高炉メーカー3社、電炉メーカー約60社、特殊鋼メーカー8社、非鉄金属大手8社、鉄鋼商社大手5社が、それぞれの役割を担い、自動車・建設・機械・電子など幅広い産業に素材を供給しています。</p>
+            <p>脱炭素化、国内需要縮小、国際競争激化という課題に直面する中、<strong>電炉転換、海外展開、DX推進、新素材開発</strong>が今後の成長戦略の鍵となります。</p>
+            <p><strong>契約書のデジタル化</strong>は、グローバル取引の迅速化、契約管理の効率化、コンプライアンス強化の観点から、業界全体で推進すべき重要テーマです。</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #ecf0f1; border-radius: 10px;">
+            <p style="font-size: 0.9em; color: #7f8c8d;">
+                本資料は2026年2月時点の公開情報に基づき作成しています。<br>
+                詳細は各社の有価証券報告書・IR資料をご確認ください。
+            </p>
+        </div>
+    </div>
+</body>
+</html>
